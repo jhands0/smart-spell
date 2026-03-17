@@ -7,9 +7,9 @@
 void execute_command(char *command)
 {
 	// Update pc stats
-	if (strcmp(command, "update-character") == 0)
+	if (strcmp(command, "update-pc") == 0)
 	{
-		printf("Updating character...\n");
+		printf("Updating player character...\n");
 	}
 
 	// Update target stats
@@ -39,8 +39,6 @@ void execute_command(char *command)
 
 int main()
 {
-	
-
 	bool running = true;
 	char command[50];
 	while (running)
