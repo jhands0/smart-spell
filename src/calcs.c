@@ -16,3 +16,10 @@ int calculate_mean(int n, int val)
 
     return (n / 2) * (val + 1)
 }
+
+int calculate_one_sqr_mean(int val)
+{
+    // Todo: Derive
+
+    return (((val + 1) * (2*val + 1)) / 6)
+}
