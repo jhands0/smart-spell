@@ -1,0 +1,18 @@
+#include "../include/calcs.h"
+
+int calculate_mean(int n, int val)
+{
+    // Proof if val is even
+    // mean = 1/val * (1 + 2 + 3 + ... (val - 2) + (val - 1) + val)
+    // = 1/val * ((val + 1) + (val + 1) + (val + 1) + ...)
+    // = 1/val * val/2 * (val + 1)
+    // = (val + 1) / 2
+
+    // Proof if val is odd
+    // mean = 1/val * (1 + 2 + 3 + ... (val - 2) + (val - 1) + val)
+    // = 1/val * ((val - 1) / 2 * (val + 1) + (s + 1) / 2)
+    // = 1/val * val/2 * (val + 1)
+    // = (val + 1) / 2
+
+    return (n / 2) * (val + 1)
+}
