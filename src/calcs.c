@@ -23,3 +23,13 @@ int calculate_one_sqr_mean(int val)
 
     return (((val + 1) * (2*val + 1)) / 6)
 }
+
+int calculate_std_deviation(int n, int val)
+{
+    int mean = calculate_mean(1, val);
+    int mean_sqrd = mean * mean;
+
+    int sqr_mean = calculate_one_sqr_mean(val);
+
+    return n * (sqr_mean - mean_sqrd)
+}
