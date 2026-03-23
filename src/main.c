@@ -96,7 +96,12 @@ void execute_command(char *command)
 	// Update target stats
 	else if (strcmp(command, "update-target") == 0)
 	{
-		printf("Updating target...\n");
+		while (running)
+		{
+			printf("(target) > ");
+			scanf("%s", &subcommand);
+			handle_character_command(TARGET, subcommand);
+		}
 	}
 
 	// Plot a spell
