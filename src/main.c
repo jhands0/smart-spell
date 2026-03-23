@@ -8,7 +8,7 @@
 Character PLAYER = Character();
 Character TARGET = Character();
 
-void handle_character_command(Character chr, char *command)
+int handle_character_command(Character chr, char *command)
 {
 	char buffer[50];
 	int index;
@@ -23,6 +23,8 @@ void handle_character_command(Character chr, char *command)
 		if (value < 0 || value > 20) printf("Invalid character level.\n");
 		
 		else set_level(chr, value);
+
+		return 0;
 	}
 
 	else if (strcmp(command, "overwrite-stat") == 0)
@@ -31,7 +33,7 @@ void handle_character_command(Character chr, char *command)
 		printf(">> ");
 		scanf("%s", &buffer);
 		//index = get_stat_index(buffer);
-		if (index < 0) //exit failure
+		if (index < 0) return 0;
 
 		printf("Input new value for %s stat.\n", buffer);
 		printf(">> ");
@@ -45,6 +47,8 @@ void handle_character_command(Character chr, char *command)
 			//calculate_defences(chr);
 		}
 
+		return 0;
+
 	}
 
 	else if (strcmp(command, "overwrite-dc") == 0)
@@ -53,7 +57,7 @@ void handle_character_command(Character chr, char *command)
 		printf(">> ");
 		scanf("%s", &buffer);
 		//index = get_stat_index(buffer);
-		if (index < 0) //exit failure
+		if (index < 0) return 0;
 
 		printf("Input new value for %s DC.\n", buffer);
 		printf(">> ");
@@ -65,21 +69,24 @@ void handle_character_command(Character chr, char *command)
 		{
 			//overwrite_defence(chr, index, value);
 		}
+
+		return 0;
 	}
 
-	else if (strcmp(command, "quit") == 0)
-	{}
+	else if (strcmp(command, "quit") == 0) return -1;
 
 	else
 	{
 		printf("Invalid character command.\n");
+		return 0;
 	}
 }
 
 
-void execute_command(char *command)
+int execute_command(char *command)
 {
 	bool running = true;
+	int exit_code;
 	char subcommand[50];
 
 	// Update pc stats
@@ -89,8 +96,12 @@ void execute_command(char *command)
 		{
 			printf("(player) > ");
 			scanf("%s", &subcommand);
-			handle_character_command(PLAYER, subcommand);
+			exit_code = handle_character_command(PLAYER, subcommand);
+
+			if (exit_code == -1) running = false;
 		}
+
+		return 0;
 	}
 
 	// Update target stats
@@ -100,38 +111,45 @@ void execute_command(char *command)
 		{
 			printf("(target) > ");
 			scanf("%s", &subcommand);
-			handle_character_command(TARGET, subcommand);
+			exit_code = handle_character_command(TARGET, subcommand);
+
+			if (exit_code == -1) running = false;
 		}
+
+		return 0;
 	}
 
 	// Plot a spell
 	else if (strcmp(command, "plot") == 0)
 	{
 		printf("Plotting a spell...\n");
+
+		return 0;
 	}
 
 	// Quit
-	else if (strcmp(command, "quit") == 0)
-	{
-		exit(0);
-	}
+	else if (strcmp(command, "quit") == 0) return -1;
 
 	// Default
 	else 
 	{
 		printf("Invalid command.\n");
+		return 0;
 	}
 }
 
 int main()
 {
 	bool running = true;
+	int exit_code;
 	char command[50];
 	while (running)
 	{
 		printf(">  ");
 		scanf("%s", &command);
-		execute_command(command);
+		exit_code = execute_command(command);
+
+		if (exit_code == -1) running = false;
 	}
 
 	return 0;
