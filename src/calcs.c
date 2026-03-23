@@ -14,14 +14,14 @@ int calculate_mean(int n, int val)
     // = 1/val * val/2 * (val + 1)
     // = (val + 1) / 2
 
-    return (n / 2) * (val + 1)
+    return (n / 2) * (val + 1);
 }
 
 int calculate_one_sqr_mean(int val)
 {
     // Todo: Derive
 
-    return (((val + 1) * (2*val + 1)) / 6)
+    return (((val + 1) * (2*val + 1)) / 6);
 }
 
 int calculate_std_deviation(int n, int val)
@@ -31,5 +31,5 @@ int calculate_std_deviation(int n, int val)
 
     int sqr_mean = calculate_one_sqr_mean(val);
 
-    return n * (sqr_mean - mean_sqrd)
+    return n * (sqr_mean - mean_sqrd);
 }
