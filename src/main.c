@@ -5,6 +5,9 @@
 
 #include "../include/character.h"
 
+Character PLAYER = Character();
+Character TARGET = Character();
+
 void handle_character_command(Character chr, char *command)
 {
 	char buffer[50];
@@ -86,7 +89,7 @@ void execute_command(char *command)
 		{
 			printf("(player) > ");
 			scanf("%s", &subcommand);
-			handle_character_command(subcommand);
+			handle_character_command(PLAYER, subcommand);
 		}
 	}
 
