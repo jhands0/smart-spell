@@ -1,5 +1,8 @@
 #include "../include/character.h"
 
+void set_level(Character chr, int value)
+{}
+
 void overwrite_stat(Character chr, int idx, int value)
 {}
 

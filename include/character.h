@@ -7,6 +7,8 @@ typedef struct {
     int defences[4] = {0, 0, 0, 0};      // [ac, fortitude, reflex, will]
 } Character;
 
+void set_level(Character chr, int value);
+
 void overwrite_stat(Character chr, int idx, int value);
 
 void overwrite_defence(Character chr, int idx, int value);
